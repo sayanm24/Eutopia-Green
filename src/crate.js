@@ -18,7 +18,7 @@ export function makeCrate(W, C, shadow) {
   const drop = (kind, b) => { world.removeBody(b.body); live.splice(live.indexOf(b), 1); m.makeScale(0, 0, 0); inst[b.n].setMatrixAt(b.id, m); inst[b.n].instanceMatrix.needsUpdate = true; free[b.n].push(b.id); };
   return {
     scene: S, cam, get busy() { return live.some((b) => b.body.sleepState !== 2); },
-    resize(w, h) { vw = w; vh = h; cam.aspect = w / h; }, setRect(r) { rect = r; }, pointer(x) { turn = x; },
+    resize(w, h) { vw = w; vh = h; cam.aspect = w / h; }, setRect(r) { rect = r; floor.u.uE.value = r[2] - r[0] > .99 ? 1 : 0; }, pointer(x) { turn = x; },
     add(kind) {
       if (live.length >= MAX) return; const list = SETS[kind]; seq[kind] = (seq[kind] || 0) + 1; const n = list[(seq[kind] - 1) % list.length]; get(n); if (!free[n].length) return; const id = free[n].pop(), k = SC[n] || .62, b = W.box(n);
       const h = [(b.max.x - b.min.x) / 2 * k, (b.max.y - b.min.y) / 2 * k, (b.max.z - b.min.z) / 2 * k], body = new Body({ mass: 1, material: mt, shape: new Box(new Vec3(h[0] * .94, h[1] * .94, h[2] * .94)), linearDamping: .06, angularDamping: .25, allowSleep: true, sleepSpeedLimit: .35, sleepTimeLimit: .4 });
@@ -31,7 +31,7 @@ export function makeCrate(W, C, shadow) {
     update(dt) {
       time += dt; kick *= Math.exp(-dt * 6); world.step(1 / 60, Math.min(dt, .05), 3);
       for (const b of live) { q.copy(b.body.quaternion); p.set(-b.c[0] * b.k, -b.c[1] * b.k, -b.c[2] * b.k).applyQuaternion(q); p.x += b.body.position.x; p.y += b.body.position.y; p.z += b.body.position.z; m.compose(p, q, s.setScalar(b.k)); inst[b.n].setMatrixAt(b.id, m); inst[b.n].iA.array.set([.45, 0, 0, 1], b.id * 4); inst[b.n].instanceMatrix.needsUpdate = inst[b.n].iA.needsUpdate = true; }
-      const th = Math.tan(cam.fov * Math.PI / 360), fw = Math.max(.2, rect[2] - rect[0]), fh = Math.max(.2, rect[3] - rect[1]), d = Math.max(7.6 / (2 * th * (vw / vh) * fw), 6.5 / (2 * th * fh)), az = .5 + Math.sin(time * .25) * .06 + turn * .22 + Math.sin(time * 38) * kick * .015, el = .5;
+      const th = Math.tan(cam.fov * Math.PI / 360), fw = Math.max(.2, rect[2] - rect[0]), fh = Math.max(.2, rect[3] - rect[1]), d = Math.max(8.1 / (2 * th * (vw / vh) * fw), 6.5 / (2 * th * fh)), az = .5 + Math.sin(time * .25) * .06 + turn * .22 + Math.sin(time * 38) * kick * .015, el = .5;
       cam.position.set(d * Math.sin(az) * Math.cos(el), 1.6 + d * Math.sin(el), d * Math.cos(az) * Math.cos(el)); cam.lookAt(0, 1.45, 0); cam.near = d * .15; cam.far = d + 180; cam.setViewOffset(vw, vh, -((rect[0] + rect[2]) / 2 - .5) * vw, -((rect[1] + rect[3]) / 2 - .5) * vh, vw, vh); floor.u.uC.value.set(cam.position.x, cam.position.z, d * 1.9 + 6);
     },
   };

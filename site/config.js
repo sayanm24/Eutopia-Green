@@ -25,7 +25,7 @@ window.EG = {
   },
 
   // How people reach you. Leave empty to hide. WhatsApp: country code + number, digits only, like "919812345678".
-  contact: { whatsapp: "", email: "" },
+  contact: { whatsapp: "", email: "team.eutopiaventures@gmail.com" },
 
   // The waiting line. Fill this to open it (steps in README.md). Until then nobody gets a number,
   // the page says that the line is not open, and tickets stay in the visitor's own browser.

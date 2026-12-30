@@ -19,7 +19,7 @@ One-page site for Eutopia Green (Pitch It Up, team of Debanjan Roy and Sayan Mah
 - [ ] Own logo (he is making it)
 - [ ] 29% or 17% for e-waste (config.js)
 ## Next steps
-Test on real devices, fill config.js, upload `site` to Vercel, privacy note + legal check before launch.
+Test on real devices, fill config.js, deploy to Vercel (root `vercel.json` serves `site`, no build), privacy note + legal check before launch.
 ## Gotchas
 - Colours: mat green #0e6b4f must match in style.css and `BG` in world.js, the floor fades into it
 - `?hold=1` adds `window.__eg` for tests; `?static` shows the picture version

@@ -214,11 +214,13 @@ put(m,slab(CW,CD,.12,.25,.03,3,1),CY,0,.45)
 for i in range(7): put(m,box(.16,CD-.3,.05),'#B98305',0,.6,at=(-CW/2+.7+i*.7,0,.12))
 def wall(L,at,rz):
     for z0,h in((.1,.34),(.62,.2),(1.0,.2),(1.38,.2),(1.76,.2),(2.12,.38)):
-        put(m,box(L,.12,h),CY,0,.45,at=(at[0],at[1],z0),rot=(0,0,rz),bevel=.025)
+        put(m,box(L,.09 if z0>2 else .12,h),CY,0,.45,at=(at[0],at[1],z0),rot=(0,0,rz),bevel=.025)      # the top one is thinner, so it hides inside the rim
     k=int(L/.95)
     for i in range(k+1):
-        o=(i/k-.5)*(L-.16); a=math.radians(rz); put(m,box(.16,.17,2.3),CY,0,.45,at=(at[0]+o*math.cos(a),at[1]+o*math.sin(a),.14),rot=(0,0,rz),bevel=.03)
+        o=(i/k-.5)*(L-.16); a=math.radians(rz); put(m,box(.16,.17,2.24),CY,0,.45,at=(at[0]+o*math.cos(a),at[1]+o*math.sin(a),.14),rot=(0,0,rz),bevel=.03)
 wall(CW-.3,(0,-CD/2+.08),0); wall(CW-.3,(0,CD/2-.08),0); wall(CD-.3,(-CW/2+.08,0),90); wall(CD-.3,(CW/2-.08,0),90)
+for x in(-1,1):
+    for y in(-1,1): put(m,box(.19,.19,2.28),CY,0,.45,at=(x*(CW/2-.125),y*(CD/2-.125),.1),bevel=.07,seg=2)
 bmr=loft([(ring(CW+.1,CD+.1,.32,4),2.42),(ring(CW+.16,CD+.16,.34,4),2.46),(ring(CW+.16,CD+.16,.34,4),2.56),(ring(CW+.1,CD+.1,.32,4),2.6),(ring(CW-.24,CD-.24,.2,4),2.6),(ring(CW-.28,CD-.28,.18,4),2.55),(ring(CW-.28,CD-.28,.18,4),2.4)],(0,0)); put(m,bmr,CY,0,.42)
 t=time.time(); out={}
 for n,m in M.items():

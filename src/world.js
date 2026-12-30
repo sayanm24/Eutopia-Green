@@ -104,13 +104,13 @@ export function lights(scene, env, size) {
 
 export function matFloor(noise) {
   // silicone repair mat with a printed grid. It melts into the page colour far away.
-  const u = { uZ: { value: [0, 1, 2, 3].map(() => new T.Vector4(0, 0, 1, 1)) }, uK: { value: 0 }, uH: { value: 1 }, uC: { value: new T.Vector3(0, 0, 20) }, tN: { value: noise }, uBg: { value: new T.Color().setHex(BG, T.LinearSRGBColorSpace) } };
+  const u = { uZ: { value: [0, 1, 2, 3].map(() => new T.Vector4(0, 0, 1, 1)) }, uK: { value: 0 }, uH: { value: 1 }, uC: { value: new T.Vector3(0, 0, 20) }, uE: { value: 0 }, tN: { value: noise }, uBg: { value: new T.Color().setHex(BG, T.LinearSRGBColorSpace) } };
   const m = new T.MeshStandardMaterial({ color: 0x0f5c43, roughness: .82, metalness: 0 });
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u);
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;');
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; varying vec4 vP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz; vP=projectionMatrix*viewMatrix*vec4(vW,1.);');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-varying vec3 vW; uniform vec4 uZ[4]; uniform float uK,uH; uniform vec3 uC,uBg; uniform sampler2D tN;
+varying vec3 vW; varying vec4 vP; uniform vec4 uZ[4]; uniform float uK,uH,uE; uniform vec3 uC,uBg; uniform sampler2D tN;
 float ln(vec2 p,float s,float w){ vec2 g=abs(fract(p/s-.5)-.5)*s; vec2 d=fwidth(p)*1.1+w; vec2 a=1.-smoothstep(d*.4,d,g); return max(a.x,a.y)*clamp(w*5./max(fwidth(p.x),fwidth(p.y)),0.,1.); }
 float rr(vec2 p,vec2 b,float r){ vec2 q=abs(p)-b+r; return length(max(q,0.))+min(max(q.x,q.y),0.)-r; }`)
       .replace('#include <map_fragment>', `vec2 p=vW.xz; float n=texture2D(tN,p*.09).g, n2=texture2D(tN,p*.61).b;
@@ -120,7 +120,7 @@ float z=0.; for(int i=0;i<4;i++){ float d=rr(p-uZ[i].xy,uZ[i].zw,.5); float f=fw
 L=max(L,z*uK*.8);
 diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.55,.85,.7),L);`)
       .replace('#include <aomap_fragment>', 'float h=exp(-dot(p*vec2(.15,.2),p*vec2(.15,.2)))*uH; float ao=1.-.9*h; reflectedLight.indirectDiffuse*=ao; reflectedLight.indirectSpecular*=ao; reflectedLight.directDiffuse*=1.-.35*h;')
-      .replace('#include <dithering_fragment>', 'float fd=smoothstep(uC.z*.55,uC.z*1.35,length(vW.xz-uC.xy)); gl_FragColor.rgb=mix(gl_FragColor.rgb,uBg,fd);');
+      .replace('#include <dithering_fragment>', 'float fd=smoothstep(uC.z*.55,uC.z*1.35,length(vW.xz-uC.xy)); fd=max(fd,uE*smoothstep(.6,.98,length(vP.xy/vP.w))); gl_FragColor.rgb=mix(gl_FragColor.rgb,uBg,fd);');
   };
   const f = new T.Mesh(new T.PlaneGeometry(260, 260), m); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; f.u = u; return f;
 }

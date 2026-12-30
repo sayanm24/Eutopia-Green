@@ -3,7 +3,7 @@
 **Open it on your PC:** double-click `start.bat`. It opens http://localhost:5178 and also prints an address for your phone on the same Wi-Fi.
 (No Node.js? `site/index.html` also opens by itself with a double-click.)
 
-**Put it online (Vercel):** upload the `site` folder, or set *Root Directory* to `site`. There is no build command.
+**Put it online (Vercel):** upload the whole folder. `vercel.json` tells Vercel to serve `site` and skip the build.
 
 **Change things:** open `site/config.js`. Logo, e-waste numbers and source, example prices, WhatsApp number, email and Firebase are all there.
 
