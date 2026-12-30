@@ -1,0 +1,23 @@
+{
+  "name": "eutopia-green",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node serve.js",
+    "build": "node tools/build.mjs"
+  },
+  "dependencies": {
+    "cannon-es": "0.20.0",
+    "fflate": "0.8.4",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "@fontsource-variable/anek-latin": "6.0.1",
+    "@fontsource/hind-siliguri": "6.0.0",
+    "@fontsource/mukta": "6.0.0",
+    "@fontsource/yatra-one": "6.0.0",
+    "esbuild": "0.28.2",
+    "playwright": "1.63.0"
+  }
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="Eutopia Green">
+<style>
+#g{transform-origin:48px 48px}
+#g{animation:t 2.4s cubic-bezier(.6,0,.2,1) infinite}
+#b{animation:b 2.4s cubic-bezier(.6,0,.2,1) infinite}
+#r{animation:r 2.4s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes t{0%,12%{transform:rotate(-90deg)}42%,70%{transform:rotate(0)}100%{transform:rotate(270deg)}}
+@keyframes r{0%,12%{stroke-dasharray:104 200;stroke-dashoffset:-17}42%,70%{stroke-dasharray:134 200;stroke-dashoffset:0}100%{stroke-dasharray:104 200;stroke-dashoffset:-17}}
+@keyframes b{0%,12%{stroke-dasharray:27 60;stroke-dashoffset:-20}42%,70%{stroke-dasharray:47 60;stroke-dashoffset:0}100%{stroke-dasharray:27 60;stroke-dashoffset:-20}}
+</style>
+<path d="M13 21 52 6 87 23 90 64 57 90 11 73Z" fill="#F3B61F" stroke="#F3B61F" stroke-width="8" stroke-linejoin="round"/>
+<g id="g" fill="none" stroke="#08402F" stroke-width="11.5">
+<path id="r" d="M73.5 48A25 25 0 1 0 64.5 67.2" stroke-dasharray="134 200"/>
+<path id="b" d="M32 48H79" stroke-dasharray="47 60"/>
+</g>
+</svg>

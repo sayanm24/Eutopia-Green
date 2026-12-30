@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="Eutopia Green">
+<path d="M13 21 52 6 87 23 90 64 57 90 11 73Z" fill="#F3B61F" stroke="#F3B61F" stroke-width="8" stroke-linejoin="round"/>
+<g id="g" fill="none" stroke="#08402F" stroke-width="11.5">
+<path id="r" d="M73.5 48A25 25 0 1 0 64.5 67.2" stroke-dasharray="134 200"/>
+<path id="b" d="M32 48H79" stroke-dasharray="47 60"/>
+</g>
+</svg>

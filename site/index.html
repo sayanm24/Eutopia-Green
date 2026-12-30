@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en-IN" class="static">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eutopia Green: your monthly junk pays for your next device</title>
+<meta name="description" content="We collect old devices and home junk in Kolkata, wipe the data, repair what works, and give you credit towards a cheaper device.">
+<meta name="theme-color" content="#0e6b4f">
+<meta property="og:title" content="Eutopia Green">
+<meta property="og:description" content="Your monthly junk pays for your next device.">
+<meta property="og:image" content="assets/share.jpg">
+<link rel="icon" href="assets/logo.svg" id="favicon">
+<link rel="preload" href="assets/fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/baloo-2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="config.js"></script>
+<script>document.documentElement.className="js loading";setTimeout(function(){document.documentElement.classList.remove("loading")},14000)</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+
+<div id="loader" role="status" aria-live="polite">
+  <div class="ring" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <img id="loaderLogo" src="assets/logo-loader.svg" alt="" width="104" height="104">
+  <p><span class="sr">Eutopia Green is loading </span><span id="pct">0%</span></p>
+</div>
+
+<header id="top">
+  <a class="brand" href="#main" aria-label="Eutopia Green, back to the top"><img src="assets/logo.svg" alt="" width="40" height="40" data-logo><span>Eutopia Green</span></a>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#homes">For homes</a><a href="#offices">For offices</a><a href="#questions">Questions</a></nav>
+  <a class="btn small" href="#pickup">Join the line</a>
+</header>
+
+<main id="main">
+<section class="story" id="story" aria-label="How Eutopia Green works">
+  <div class="stage">
+    <canvas id="world" aria-hidden="true"></canvas>
+    <div class="ui">
+      <div class="panel hero" data-beat="0">
+        <h1>Your&nbsp;monthly junk pays for your next device</h1>
+        <p>We collect old devices and home junk in Kolkata, wipe the data, repair what works, and give you credit towards a cheaper device.</p>
+        <p class="acts"><a class="btn" href="#pickup">Join the pickup line</a><a class="link" href="#how">See how it works</a></p>
+      </div>
+      <div class="panel" data-beat="1"><h2>Offices keep old&nbsp;computers</h2><p>Nobody has safely wiped the data, so the machines sit in a cupboard for years.</p></div>
+      <div class="panel" data-beat="2"><h2>Homes sell junk for&nbsp;small&nbsp;cash</h2><p>The money is spent the same week and forgotten.</p></div>
+      <div class="panel" data-beat="3"><h2>Buyers want a&nbsp;good&nbsp;device</h2><p>New ones cost too much, while ones that could be repaired lie in heaps like this.</p></div>
+      <div class="panel" data-beat="4" id="how"><h2>We collect and&nbsp;sort&nbsp;it</h2><p>Office devices, paper, plastic and metal go in one pickup. <span class="hint-mouse">Point at</span><span class="hint-touch">Tap</span> anything on the mat to see where it goes.</p></div>
+      <div class="panel" data-beat="5"><h2>We wipe the&nbsp;data&nbsp;first</h2><p>Every drive is erased before any repair starts. You get a certificate for each device.</p></div>
+      <div class="panel" data-beat="6"><h2>Then we repair it</h2><p>Each part is tested. What has failed is changed, and the rest is cleaned.</p></div>
+      <div class="panel" data-beat="7"><h2>Your junk becomes&nbsp;credit</h2><p>Paper, plastic, metal and old gadgets add credit to your EUTOPIA Card. You can spend it only with us, and it can’t be taken out as cash.</p></div>
+      <div class="panel" data-beat="8"><h2>Credit cuts the price</h2><p>Use it on a repaired, tested device. When that one gets old, we take it back and the loop starts again.</p></div>
+      <ol class="steps" aria-label="Steps in the loop">
+        <li><button type="button" data-go="4">Collect</button></li><li><button type="button" data-go="5">Wipe</button></li><li><button type="button" data-go="6">Repair</button></li><li><button type="button" data-go="7">Credit</button></li><li><button type="button" data-go="8">Reuse</button></li>
+      </ol>
+      <div class="tag" id="tip" hidden><b></b><span></span></div>
+      <div class="part" data-part="lid" hidden>Screen repaired</div>
+      <div class="part" data-part="board" hidden>Fan cleaned</div>
+      <div class="part" data-part="newb" hidden>New battery</div>
+    </div>
+  </div>
+</section>
+
+<section class="waste" aria-labelledby="wasteH">
+  <div class="wrap">
+    <div class="wasteText"><h2 id="wasteH"></h2><p id="wasteP"></p></div>
+    <div class="screens" id="screens" role="img"></div>
+    <p class="src" id="wasteS"></p>
+  </div>
+</section>
+
+<section class="homes" id="homes" aria-labelledby="homesH">
+  <div class="wrap two">
+    <div>
+      <h2 id="homesH">See what your junk could add up to</h2>
+      <p class="lead">Give us your paper, plastic, metal and old gadgets every month. Move the sliders to see the credit grow.</p>
+      <div class="field range"><label for="sJunk">Junk you give in a month <output id="oJunk" for="sJunk"></output></label><input type="range" id="sJunk" min="40" max="600" step="10"></div>
+      <div class="field range"><label for="sMon">For how long <output id="oMon" for="sMon"></output></label><input type="range" id="sMon" min="1" max="48" step="1"></div>
+      <p class="note" id="homesNote"></p>
+    </div>
+    <div class="cardbox">
+      <canvas id="mosaic" role="img" aria-label="An EUTOPIA Card that fills with pieces as credit grows"></canvas>
+      <p class="sum" aria-live="polite"><strong id="sumC"></strong><span id="sumT"></span></p>
+    </div>
+  </div>
+</section>
+
+<section class="offices" id="offices" aria-labelledby="offH">
+  <img class="photo" src="assets/office.webp" width="1600" height="1100" loading="lazy" alt="Ten dusty old laptops in a stack on a green repair mat, next to one that has been cleaned and switched on">
+  <div class="wrap">
+    <div class="offText">
+      <h2 id="offH">Ten old computers in the cupboard? Swap them</h2>
+      <p class="lead">For clinics, CA firms, coaching centres and college labs with 5 to 20 devices.</p>
+      <dl>
+        <div><dt>We pick them up</dt><dd>From your office, in one visit.</dd></div>
+        <div><dt>We wipe every drive</dt><dd>You get a certificate for each device.</dd></div>
+        <div><dt>You get trade-in credit</dt><dd>It comes off the price of repaired replacements.</dd></div>
+        <div><dt>We look after them</dt><dd>Yearly maintenance (AMC), planned at ₹1,500 a laptop.</dd></div>
+      </dl>
+      <a class="btn" href="#pickup" data-who="office">Join the line as an office</a>
+    </div>
+  </div>
+</section>
+
+<section class="money" aria-labelledby="monH">
+  <div class="wrap two">
+    <div>
+      <h2 id="monH">How we plan to earn</h2>
+      <p class="lead">We make money when a device is used again, so we want your old one to last.</p>
+      <p>We sell repaired devices, resell trade-ins, charge for yearly maintenance, and sell paper, plastic and metal in bulk to recyclers.</p>
+    </div>
+    <figure class="deal">
+      <figcaption>Example: an office trades in 10 old laptops and buys 10 repaired ones</figcaption>
+      <ul id="deal"></ul>
+      <p class="note">These are our own assumptions, not results. Tax, transport and salaries are not included.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="plan" aria-labelledby="planH">
+  <div class="wrap">
+    <h2 id="planH">Kolkata first, then city by city</h2>
+    <ol class="road">
+      <li class="now"><h3>Pilot</h3><p class="when">First 6 months</p><p>Small offices and one housing society, with a local repair shop and a recycler.</p></li>
+      <li><h3>Store</h3><p class="when">6 to 18 months</p><p>A shop for repaired devices opens. Homes spend their credit there.</p></li>
+      <li><h3>More cities</h3><p class="when">After 18 months</p><p>New cities, devices on rent, and software for offices to track what they own.</p></li>
+    </ol>
+    <div class="team"><h3>Who we are</h3>
+      <p><b>Debanjan Roy</b> leads hardware and operations.</p><p><b>Sayan Mahata</b> is a full-stack developer and builds the platform.</p></div>
+  </div>
+</section>
+
+<section class="faq" id="questions" aria-labelledby="faqH">
+  <div class="wrap two">
+    <h2 id="faqH">Questions people ask</h2>
+    <div>
+      <details><summary>Have you started?</summary><p>Not yet. We are looking for our first pilot office in Kolkata, and we want to begin with ten old laptops.</p></details>
+      <details><summary>How does the pickup line work?</summary><p>Each crate gets the next number, and we collect in that order. This page shows the number we are on, so you can see how many are ahead of you. Numbers start with our first pickups.</p></details>
+      <details><summary>Is the EUTOPIA Card a bank card?</summary><p>No. It only keeps count of the credit you have with us. You can’t use it in other shops, send money with it or take out cash.</p></details>
+      <details><summary>Is there a limit on the credit?</summary><p>Yes, there will be a limit on how much credit you can use on one device. We will tell you the limit before you give us anything.</p></details>
+      <details><summary>What happens to my photos and files?</summary><p>We erase the drive before anyone starts a repair, and give you a certificate for that device. Save a copy of anything you want to keep before the pickup.</p></details>
+      <details><summary>What if my device can’t be repaired?</summary><p>Working parts are used again. The rest is meant for a registered recycler.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="pickup" id="pickup" aria-labelledby="pickH">
+  <div class="wrap queue">
+    <div class="top"><div><h2 id="pickH">Join the pickup&nbsp;line</h2><p class="lead">Fill a crate, take a number, and watch your place move&nbsp;up.</p></div>
+      <div class="board" id="board" role="status"><p>We collect in order, one crate after another.</p></div></div>
+    <div class="strip" id="strip" role="img" aria-label="A cart at the front of an empty line"><img class="cart" src="assets/line/cart.webp" alt="" width="446" height="167"></div>
+    <button type="button" class="play" id="play" hidden>See how the line moves</button>
+  </div>
+  <div class="wrap two">
+    <div class="crate" id="crate"><button type="button" id="shake">Shake the crate</button></div>
+    <div class="side">
+    <div class="ticket" id="ticket" tabindex="-1" aria-label="Your ticket" hidden></div>
+    <form id="form" novalidate>
+      <h3>What’s in your crate?</h3>
+      <fieldset class="who"><legend>Where is it?</legend>
+        <label><input type="radio" name="who" value="home" checked><span>At home</span></label><label><input type="radio" name="who" value="office"><span>At an office</span></label></fieldset>
+      <fieldset class="things" id="things"><legend>What do you have?</legend><div class="grid"></div><p class="err" id="eThings"></p></fieldset>
+      <div class="row">
+        <div class="field"><label for="fName">Your name</label><input id="fName" name="name" autocomplete="name" maxlength="60" required aria-describedby="eName"><p class="err" id="eName"></p></div>
+        <div class="field"><label for="fPhone">Mobile number</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" required aria-describedby="ePhone"><p class="err" id="ePhone"></p></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="fArea">Area or locality</label><input id="fArea" name="area" autocomplete="address-level3" maxlength="80" required aria-describedby="eArea"><p class="err" id="eArea"></p></div>
+        <div class="field"><label for="fPin">PIN code</label><input id="fPin" name="pin" inputmode="numeric" autocomplete="postal-code" maxlength="7" required aria-describedby="ePin"><p class="err" id="ePin"></p></div>
+      </div>
+      <div class="field"><label for="fNote">Anything else? <small>(optional)</small></label><textarea id="fNote" name="note" rows="3" maxlength="300"></textarea></div>
+      <div class="trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn" type="submit" id="send">Take my number</button>
+      <p class="note" id="formNote"></p>
+      <div class="result" id="result" role="status" tabindex="-1" hidden></div>
+    </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Eutopia Green</p>
+    <div class="foot"><p>Your monthly junk pays for your next device.</p>
+      <nav aria-label="Footer"><a href="#how">How it works</a><a href="#homes">For homes</a><a href="#offices">For offices</a><a href="#questions">Questions</a><a href="#pickup">Join the line</a></nav>
+      <p id="reach"></p><p>Made in Kolkata by Team ZENITH</p></div>
+  </div>
+</footer>
+<script src="js/shards.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
